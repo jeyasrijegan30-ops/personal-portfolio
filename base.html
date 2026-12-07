@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jeyasri J — Software Developer | AI & Data Science Portfolio. B.Tech AI & Data Science at SIET Coimbatore.">
+  <meta name="theme-color" content="#040711" id="meta-theme-color">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}{{ profile.full_name }} | {{ profile.headline_title }}{% endblock %}</title>
+
+  <link rel="icon" type="image/svg+xml" href="{{ asset_url('images/favicon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ asset_url('css/style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Subtle Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-ring"></div>
+      <span class="preloader-label">{{ profile.brand_mark }}</span>
+    </div>
+  </div>
+
+  <!-- Continuous Midnight-Blue Atmospheric Environment -->
+  <div id="cinema-env" class="cinema-env" aria-hidden="true">
+    <div class="cinema-aura cinema-aura--primary"></div>
+    <div class="cinema-aura cinema-aura--secondary"></div>
+    <div class="cinema-light-beams"></div>
+    <svg class="cinema-silhouettes" viewBox="0 0 1440 520" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="silGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#173a82" stop-opacity="0.44"/>
+          <stop offset="100%" stop-color="#020716" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="silGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1e4fb0" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#020716" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 390 L185 332 L340 368 L560 286 L790 348 L1015 262 L1245 318 L1440 248 L1440 520 L0 520 Z" fill="url(#silGrad1)"/>
+      <path d="M0 430 L260 375 L470 408 L710 342 L940 392 L1180 315 L1440 360 L1440 520 L0 520 Z" fill="url(#silGrad2)"/>
+    </svg>
+    <canvas id="cinema-env-canvas" class="cinema-env-canvas"></canvas>
+    <div class="cinema-vignette"></div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header id="site-header" class="site-header">
+    <div class="container nav-container">
+      <a href="{{ url_for('index') }}#hero" class="brand-logo" aria-label="Portfolio Home">
+        <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-text">{{ profile.brand_mark }}</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="{{ url_for('index') }}#hero" class="nav-link is-active" data-nav="hero">Home</a></li>
+          <li><a href="{{ url_for('index') }}#about" class="nav-link" data-nav="about">About</a></li>
+          <li><a href="{{ url_for('index') }}#skills" class="nav-link" data-nav="skills">Skills</a></li>
+          <li><a href="{{ url_for('index') }}#projects" class="nav-link" data-nav="projects">Projects</a></li>
+          <li><a href="{{ url_for('index') }}#experience" class="nav-link" data-nav="experience">Experience</a></li>
+          <li><a href="{{ url_for('index') }}#certifications" class="nav-link" data-nav="certifications">Certifications</a></li>
+          <li><a href="{{ url_for('index') }}#contact" class="nav-link" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="{{ url_for('download_resume') }}" class="btn btn-sm nav-resume-pill">
+          <span>Resume</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </a>
+
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch to light theme"
+          aria-pressed="false"
+          title="Toggle Dark / Light theme"
+        >
+          <svg class="theme-icon theme-icon--sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-icon theme-icon--moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button
+          id="mobile-menu-toggle"
+          class="mobile-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+
+      <div id="mobile-nav-drawer" class="mobile-drawer" aria-hidden="true">
+      <nav aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="{{ url_for('index') }}#hero" class="mobile-nav-link">Home</a></li>
+          <li><a href="{{ url_for('index') }}#about" class="mobile-nav-link">About</a></li>
+          <li><a href="{{ url_for('index') }}#skills" class="mobile-nav-link">Skills</a></li>
+          <li><a href="{{ url_for('index') }}#projects" class="mobile-nav-link">Projects</a></li>
+          <li><a href="{{ url_for('index') }}#experience" class="mobile-nav-link">Experience</a></li>
+          <li><a href="{{ url_for('index') }}#certifications" class="mobile-nav-link">Certifications</a></li>
+          <li><a href="{{ url_for('index') }}#contact" class="mobile-nav-link">Contact</a></li>
+          <li>
+            <a href="{{ url_for('download_resume') }}" class="btn btn-primary btn-block">
+              Resume
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="{{ url_for('index') }}#hero" class="brand-logo">
+          <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
+          <span class="brand-text">{{ profile.full_name }}</span>
+        </a>
+        <p class="footer-tagline">
+          {{ profile.headline_title }} &bull; {{ profile.college }}
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="{{ url_for('index') }}#hero">Home</a>
+        <a href="{{ url_for('index') }}#about">About</a>
+        <a href="{{ url_for('index') }}#skills">Skills</a>
+        <a href="{{ url_for('index') }}#projects">Projects</a>
+        <a href="{{ url_for('index') }}#experience">Experience</a>
+        <a href="{{ url_for('index') }}#certifications">Certifications</a>
+        <a href="{{ url_for('index') }}#contact">Contact</a>
+      </div>
+
+      <div class="footer-meta">
+        <p>&copy; {{ current_year }} {{ profile.full_name }}. All rights reserved.</p>
+        <p class="footer-credit">Designed &amp; Developed by {{ profile.full_name }}</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP + ScrollTrigger (lightweight timeline & scroll engine with native JS fallbacks if offline) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="{{ asset_url('js/script.js') }}" defer></script>
+</body>
+</html>
