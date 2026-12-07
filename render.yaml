@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: developer-portfolio
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60
+    healthCheckPath: /api/health
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      # For persistent SQLite on Render paid plans with a disk, mount a disk at /var/data
+      # and set DATABASE_URL=sqlite:////var/data/portfolio.db (or use PostgreSQL DATABASE_URL).
